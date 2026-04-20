@@ -1,0 +1,396 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BibliotecaApi</name>
+    </assembly>
+    <members>
+        <member name="T:BibliotecaApi.Controllers.AutoresController">
+            <summary>
+            Controller responsável pelo gerenciamento dos autores da biblioteca.
+            </summary>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.AutoresController.ObterTodos">
+            <summary>
+            Retorna a lista de todos os autores cadastrados.
+            </summary>
+            <returns>Uma lista com todos os autores.</returns>
+            <response code="200">Autores retornados com sucesso.</response>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.AutoresController.ObterPorId(System.Int32)">
+            <summary>
+            Retorna um autor específico com base no ID informado.
+            </summary>
+            <param name="id">ID do autor.</param>
+            <returns>Os dados do autor encontrado.</returns>
+            <response code="200">Autor encontrado com sucesso.</response>
+            <response code="404">Autor não encontrado.</response>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.AutoresController.Criar(BibliotecaApi.Models.Autor)">
+            <summary>
+            Cadastra um novo autor no sistema.
+            </summary>
+            <param name="autor">Objeto contendo os dados do autor.</param>
+            <returns>O autor criado.</returns>
+            <response code="201">Autor criado com sucesso.</response>
+            <response code="400">Dados inválidos enviados na requisição.</response>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.AutoresController.Atualizar(System.Int32,BibliotecaApi.Models.Autor)">
+            <summary>
+            Atualiza os dados de um autor existente.
+            </summary>
+            <param name="id">ID do autor que será atualizado.</param>
+            <param name="autor">Novos dados do autor.</param>
+            <returns>Resultado da atualização.</returns>
+            <response code="204">Autor atualizado com sucesso.</response>
+            <response code="404">Autor não encontrado.</response>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.AutoresController.Remover(System.Int32)">
+            <summary>
+            Remove um autor do sistema.
+            </summary>
+            <param name="id">ID do autor que será removido.</param>
+            <returns>Resultado da remoção.</returns>
+            <response code="204">Autor removido com sucesso.</response>
+            <response code="404">Autor não encontrado.</response>
+        </member>
+        <member name="T:BibliotecaApi.Controllers.EmprestimosController">
+            <summary>
+            Controller responsável pelo gerenciamento dos empréstimos de livros.
+            </summary>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.EmprestimosController.ObterTodos">
+            <summary>
+            Retorna a lista de todos os empréstimos cadastrados.
+            </summary>
+            <returns>Uma lista com todos os empréstimos.</returns>
+            <response code="200">Empréstimos retornados com sucesso.</response>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.EmprestimosController.ObterPorId(System.Int32)">
+            <summary>
+            Retorna um empréstimo específico com base no ID informado.
+            </summary>
+            <param name="id">ID do empréstimo.</param>
+            <returns>Os dados do empréstimo encontrado.</returns>
+            <response code="200">Empréstimo encontrado com sucesso.</response>
+            <response code="404">Empréstimo não encontrado.</response>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.EmprestimosController.Criar(BibliotecaApi.Models.Emprestimo)">
+            <summary>
+            Registra um novo empréstimo de livro.
+            </summary>
+            <param name="emprestimo">Objeto contendo os dados do empréstimo.</param>
+            <returns>O empréstimo criado.</returns>
+            <response code="201">Empréstimo criado com sucesso.</response>
+            <response code="400">Dados inválidos enviados na requisição.</response>
+            <response code="409">Livro não encontrado ou indisponível para empréstimo.</response>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.EmprestimosController.Devolver(System.Int32)">
+            <summary>
+            Registra a devolução de um livro emprestado.
+            </summary>
+            <param name="id">ID do empréstimo que será finalizado.</param>
+            <returns>Mensagem de sucesso e os dados atualizados do empréstimo.</returns>
+            <response code="200">Livro devolvido com sucesso.</response>
+            <response code="404">Empréstimo não encontrado ou já devolvido.</response>
+        </member>
+        <member name="T:BibliotecaApi.Controllers.LivrosController">
+            <summary>
+            Controller responsável pelo gerenciamento dos livros da biblioteca.
+            </summary>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.LivrosController.ObterTodos(System.Int32,System.Int32)">
+            <summary>
+            Retorna a lista paginada de livros cadastrados.
+            </summary>
+            <param name="pagina">Número da página desejada.</param>
+            <param name="tamanhoPagina">Quantidade de itens por página.</param>
+            <returns>Uma resposta paginada com os livros cadastrados.</returns>
+            <response code="200">Livros retornados com sucesso.</response>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.LivrosController.ObterPorId(System.Int32)">
+            <summary>
+            Retorna um livro específico com base no ID informado.
+            </summary>
+            <param name="id">ID do livro.</param>
+            <returns>Os dados do livro encontrado.</returns>
+            <response code="200">Livro encontrado com sucesso.</response>
+            <response code="404">Livro não encontrado.</response>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.LivrosController.Buscar(System.String,System.String,System.Nullable{System.Int32})">
+            <summary>
+            Busca livros por título, gênero e/ou autor.
+            </summary>
+            <param name="titulo">Título ou parte do título do livro.</param>
+            <param name="genero">Gênero literário do livro.</param>
+            <param name="autorId">ID do autor relacionado ao livro.</param>
+            <returns>Lista de livros que atendem aos filtros informados.</returns>
+            <response code="200">Busca realizada com sucesso.</response>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.LivrosController.Criar(BibliotecaApi.Models.Livro)">
+            <summary>
+            Cadastra um novo livro no sistema.
+            </summary>
+            <param name="livro">Objeto contendo os dados do livro.</param>
+            <returns>O livro criado.</returns>
+            <response code="201">Livro criado com sucesso.</response>
+            <response code="400">Dados inválidos enviados na requisição.</response>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.LivrosController.Atualizar(System.Int32,BibliotecaApi.Models.Livro)">
+            <summary>
+            Atualiza os dados de um livro existente.
+            </summary>
+            <param name="id">ID do livro que será atualizado.</param>
+            <param name="livro">Novos dados do livro.</param>
+            <returns>Resultado da atualização.</returns>
+            <response code="204">Livro atualizado com sucesso.</response>
+            <response code="404">Livro não encontrado.</response>
+        </member>
+        <member name="M:BibliotecaApi.Controllers.LivrosController.Remover(System.Int32)">
+            <summary>
+            Remove um livro do sistema.
+            </summary>
+            <param name="id">ID do livro que será removido.</param>
+            <returns>Resultado da remoção.</returns>
+            <response code="204">Livro removido com sucesso.</response>
+            <response code="404">Livro não encontrado.</response>
+        </member>
+        <member name="T:BibliotecaApi.Data.BibliotecaRepository">
+            <summary>
+            Repositório em memória para fins didáticos.
+            Em produção, seria substituído por Entity Framework + banco de dados.
+            </summary>
+        </member>
+        <member name="T:BibliotecaApi.Models.Autor">
+            <summary>
+            Representa um autor de livros no sistema da biblioteca.
+            </summary>
+        </member>
+        <member name="P:BibliotecaApi.Models.Autor.Id">
+            <summary>
+            Identificador único do autor.
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Autor.Nome">
+            <summary>
+            Nome completo do autor.
+            </summary>
+            <example>Machado de Assis</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Autor.Pais">
+            <summary>
+            País de origem do autor.
+            </summary>
+            <example>Brasil</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Autor.Biografia">
+            <summary>
+            Pequena biografia ou descrição do autor.
+            </summary>
+            <example>Escritor brasileiro, considerado um dos maiores nomes da literatura nacional.</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Autor.Livros">
+            <summary>
+            Lista de livros cadastrados para este autor.
+            </summary>
+        </member>
+        <member name="T:BibliotecaApi.Models.Emprestimo">
+            <summary>
+            Representa o empréstimo de um livro para um usuário.
+            </summary>
+        </member>
+        <member name="P:BibliotecaApi.Models.Emprestimo.Id">
+            <summary>
+            Identificador único do empréstimo.
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Emprestimo.LivroId">
+            <summary>
+            Identificador do livro emprestado.
+            </summary>
+            <example>2</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Emprestimo.NomeUsuario">
+            <summary>
+            Nome do usuário que realizou o empréstimo.
+            </summary>
+            <example>João da Silva</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Emprestimo.DataEmprestimo">
+            <summary>
+            Data em que o empréstimo foi realizado.
+            </summary>
+            <example>2026-04-20T10:00:00Z</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Emprestimo.DataDevolucaoPrevista">
+            <summary>
+            Data prevista para devolução do livro.
+            </summary>
+            <example>2026-05-04T10:00:00Z</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Emprestimo.DataDevolucaoEfetiva">
+            <summary>
+            Data em que o livro foi devolvido efetivamente.
+            </summary>
+            <example>2026-05-02T14:30:00Z</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Emprestimo.Status">
+            <summary>
+            Situação atual do empréstimo.
+            </summary>
+            <example>Ativo</example>
+        </member>
+        <member name="T:BibliotecaApi.Models.StatusEmprestimo">
+            <summary>
+            Define os possíveis estados de um empréstimo.
+            </summary>
+        </member>
+        <member name="F:BibliotecaApi.Models.StatusEmprestimo.Ativo">
+            <summary>
+            O empréstimo está em andamento.
+            </summary>
+        </member>
+        <member name="F:BibliotecaApi.Models.StatusEmprestimo.Devolvido">
+            <summary>
+            O livro já foi devolvido.
+            </summary>
+        </member>
+        <member name="F:BibliotecaApi.Models.StatusEmprestimo.Atrasado">
+            <summary>
+            O prazo de devolução foi ultrapassado.
+            </summary>
+        </member>
+        <member name="T:BibliotecaApi.Models.Livro">
+            <summary>
+            Representa um livro disponível no acervo da biblioteca.
+            </summary>
+        </member>
+        <member name="P:BibliotecaApi.Models.Livro.Id">
+            <summary>
+            Identificador único do livro.
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Livro.Titulo">
+            <summary>
+            Título do livro.
+            </summary>
+            <example>Dom Casmurro</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Livro.Isbn">
+            <summary>
+            Código ISBN do livro.
+            </summary>
+            <example>978-85-359-0277-5</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Livro.AnoPublicacao">
+            <summary>
+            Ano de publicação do livro.
+            </summary>
+            <example>1899</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Livro.Genero">
+            <summary>
+            Gênero literário da obra.
+            </summary>
+            <example>Romance</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Livro.AutorId">
+            <summary>
+            Identificador do autor responsável pelo livro.
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.Livro.Disponivel">
+            <summary>
+            Indica se o livro está disponível para empréstimo.
+            </summary>
+            <example>true</example>
+        </member>
+        <member name="T:BibliotecaApi.Models.RespostaPaginada`1">
+            <summary>
+            Representa uma resposta paginada retornada pela API.
+            </summary>
+            <typeparam name="T">Tipo dos itens retornados.</typeparam>
+        </member>
+        <member name="P:BibliotecaApi.Models.RespostaPaginada`1.Itens">
+            <summary>
+            Lista de itens da página atual.
+            </summary>
+        </member>
+        <member name="P:BibliotecaApi.Models.RespostaPaginada`1.Pagina">
+            <summary>
+            Número da página atual.
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.RespostaPaginada`1.TamanhoPagina">
+            <summary>
+            Quantidade de itens por página.
+            </summary>
+            <example>10</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.RespostaPaginada`1.TotalItens">
+            <summary>
+            Total de itens encontrados na consulta.
+            </summary>
+            <example>25</example>
+        </member>
+        <member name="P:BibliotecaApi.Models.RespostaPaginada`1.TotalPaginas">
+            <summary>
+            Total de páginas disponíveis com base na quantidade de itens e no tamanho da página.
+            </summary>
+            <example>3</example>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type)">
+            <summary>
+            Generates a documentation comment ID for a type.
+            Example: T:Namespace.Outer+Inner`1 becomes T:Namespace.Outer.Inner`1
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.PropertyInfo)">
+            <summary>
+            Generates a documentation comment ID for a property.
+            Example: P:Namespace.ContainingType.PropertyName or for an indexer P:Namespace.ContainingType.Item(System.Int32)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type,System.String)">
+            <summary>
+            Generates a documentation comment ID for a property given its container type and property name.
+            Example: P:Namespace.ContainingType.PropertyName
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.MethodInfo)">
+            <summary>
+            Generates a documentation comment ID for a method (or constructor).
+            For example:
+              M:Namespace.ContainingType.MethodName(ParamType1,ParamType2)~ReturnType
+              M:Namespace.ContainingType.#ctor(ParamType)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.GetTypeDocId(System.Type,System.Boolean,System.Boolean)">
+            <summary>
+            Generates a documentation ID string for a type.
+            This method handles nested types (replacing '+' with '.'),
+            generic types, arrays, pointers, by-ref types, and generic parameters.
+            The <paramref name="includeGenericArguments"/> flag controls whether
+            constructed generic type arguments are emitted, while <paramref name="omitGenericArity"/>
+            controls whether the generic arity marker (e.g. "`1") is appended.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.NormalizeDocId(System.String)">
+            <summary>
+            Normalizes a documentation comment ID to match the compiler-style format.
+            Strips the return type suffix for ordinary methods but retains it for conversion operators.
+            </summary>
+            <param name="docId">The documentation comment ID to normalize.</param>
+            <returns>The normalized documentation comment ID.</returns>
+        </member>
+    </members>
+</doc>
